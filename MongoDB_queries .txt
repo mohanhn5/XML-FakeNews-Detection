@@ -1,0 +1,47 @@
+# MongoDB Queries  
+
+
+# 1. Show one fake news article
+db.Articles.find({ label: "fake" }).limit(1).pretty()
+
+# 2. Show one real news article
+db.Articles.find({ label: "real" }).limit(1).pretty()
+
+# 3. Find all fake news published in 2017
+db.Articles.find({ label: "fake", date: /^2017/ }).pretty()
+
+# 4. Find articles with Trump in the headline
+db.Articles.find({ headline: /Trump/i }).pretty()
+
+# 5. Give Count of fake and real Articles
+db.Articles.aggregate([{ $group: { _id: "$label", count: { $sum: 1 } } }])
+
+# 6. Find all articles of subject News
+db.Articles.find({ subject: "News" }).pretty()
+
+# 7. Find all fake articles with election in the body
+db.Articles.find({ label: "fake", body: /election/i }).pretty()
+
+# 8. Show the most recent 3 real articles
+db.Articles.find({ label: "real" }).sort({ date: -1 }).limit(3).pretty()
+
+# 9. Find articles where the label is either fake or real and subject is politics
+db.Articles.find({ label: { $in: ["fake", "real"] }, subject: "politics" }).pretty()
+
+# 10. Find all articles labeled fake but subject is not News
+db.Articles.find({ label: "fake", subject: { $ne: "News" } }).pretty()
+
+# 11. Count total number of articles in the collection
+db.Articles.countDocuments()
+
+# 12. List all unique subjects in the dataset
+db.Articles.distinct("subject")
+
+# 13. Find fake articles with a long headline (over 100 characters)
+db.Articles.find({ label: "fake", $expr: { $gt: [ { $strLenCP: "$headline" }, 100 ] } }).pretty()
+
+# 14. Show real articles where the word health appears in the body
+db.Articles.find({ label: "real", body: /health/i }).pretty()
+
+# 15. Give the first 5 fake news articles with subject News
+db.Articles.find({ label: "fake", subject: "News" }).limit(5).pretty()

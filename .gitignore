@@ -1,0 +1,7 @@
+# Files exceeding 100 MB limit
+viewer/articles_sample.json
+output/articles.xml
+
+# Files exceeding 50 MB recommendation (optional, but good practice)
+data/True.csv
+data/Fake.csv
